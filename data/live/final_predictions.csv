@@ -1,4 +1,3 @@
 GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
-401910086,Miami Heat,Washington Wizards,0.8903148600791594,0.10968513992084061,Miami Heat,0.8903148600791594,0.8903148600791594,logistic_matchup_none,0.0,21.20771463571137,Elo edge for Miami Heat,2,3,0,0,3,2
-401910087,Chicago Bulls,Cleveland Cavaliers,0.29365997631659263,0.7063400236834074,Cleveland Cavaliers,0.7063400236834074,0.7063400236834074,logistic_matchup_none,0.0,21.44233092247177,Elo edge for Cleveland Cavaliers,2,2,0,0,2,2
-401910089,Portland Trail Blazers,Utah Jazz,0.8765911350253486,0.12340886497465142,Portland Trail Blazers,0.8765911350253486,0.8765911350253486,logistic_matchup_none,19.084980506822614,39.46706695156844,Elo edge for Portland Trail Blazers,2,2,0,0,3,3
+401909450,Atlanta Hawks,Philadelphia 76ers,0.5942621693183984,0.40573783068160163,Atlanta Hawks,0.5942621693183984,0.5942621693183984,logistic_matchup_none,22.20954685183835,0.0,Elo edge for Atlanta Hawks,2,2,0,0,4,4
+401909451,Dallas Mavericks,San Antonio Spurs,0.15317279612254944,0.8468272038774506,San Antonio Spurs,0.8468272038774506,0.8468272038774506,logistic_matchup_none,8.623529411764707,0.0,Elo edge for San Antonio Spurs,2,2,0,0,3,4
