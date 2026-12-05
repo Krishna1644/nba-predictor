@@ -1,0 +1,3 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401909452,Detroit Pistons,Boston Celtics,0.4651364943377456,0.5348635056622544,Boston Celtics,0.5348635056622544,0.5348635056622544,logistic_matchup_none,37.60411790911792,0.0,Elo edge for Boston Celtics,3,3,0,0,3,3
+401909453,Portland Trail Blazers,Memphis Grizzlies,0.8501315728533416,0.14986842714665838,Portland Trail Blazers,0.8501315728533416,0.8501315728533416,logistic_matchup_none,31.77632715300797,17.29899959708559,Elo edge for Portland Trail Blazers,2,3,0,0,3,3
