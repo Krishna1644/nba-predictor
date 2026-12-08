@@ -1,0 +1,5 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401937103,Indiana Pacers,Miami Heat,0.33748041898812137,0.6625195810118787,Miami Heat,0.6625195810118787,0.6625195810118787,logistic_matchup_none,16.154391893103757,0.0,Elo edge for Miami Heat,5,4,0,0,2,2
+401937104,Toronto Raptors,Charlotte Hornets,0.5510010348857606,0.4489989651142394,Toronto Raptors,0.5510010348857606,0.5510010348857606,logistic_matchup_none,18.410684381999115,14.008641975308638,Elo edge for Charlotte Hornets,5,5,0,0,2,2
+401937105,Chicago Bulls,Brooklyn Nets,0.6584827487527612,0.34151725124723875,Chicago Bulls,0.6584827487527612,0.6584827487527612,logistic_matchup_none,15.935714285714287,5.310714285714287,Elo edge for Chicago Bulls,4,5,0,0,2,2
+401937106,New Orleans Pelicans,Golden State Warriors,0.5863389691787378,0.41366103082126215,New Orleans Pelicans,0.5863389691787378,0.5863389691787378,logistic_matchup_none,5.968716931216932,48.292262146977464,Elo edge for Golden State Warriors,5,6,0,0,2,1
