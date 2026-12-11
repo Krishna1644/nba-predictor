@@ -1,0 +1,2 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401909456,Boston Celtics,San Antonio Spurs,0.5656315740294765,0.4343684259705235,Boston Celtics,0.5656315740294765,0.5656315740294765,logistic_matchup_none,0.0,19.123786244527757,Elo edge for San Antonio Spurs,3,3,0,0,2,2
