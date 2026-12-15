@@ -1,0 +1,3 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401910115,Cleveland Cavaliers,San Antonio Spurs,0.5181181582381874,0.4818818417618126,Cleveland Cavaliers,0.5181181582381874,0.5181181582381874,logistic_matchup_none,4.995945945945946,34.27205532399275,Elo edge for San Antonio Spurs,3,2,0,0,2,3
+401910116,Portland Trail Blazers,Denver Nuggets,0.34231412369015357,0.6576858763098464,Denver Nuggets,0.6576858763098464,0.6576858763098464,logistic_matchup_none,31.77632715300797,4.333108108108108,Elo edge for Denver Nuggets,3,3,0,0,2,2
