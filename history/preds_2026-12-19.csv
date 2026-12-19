@@ -1,0 +1,5 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401910145,Charlotte Hornets,Portland Trail Blazers,0.5662878044944851,0.4337121955055149,Charlotte Hornets,0.5662878044944851,0.5662878044944851,logistic_matchup_none,14.008641975308638,31.77632715300797,Elo edge for Charlotte Hornets,1,2,1,0,4,3
+401910146,Atlanta Hawks,Orlando Magic,0.6909123222321646,0.3090876777678354,Atlanta Hawks,0.6909123222321646,0.6909123222321646,logistic_matchup_none,41.74152517162155,40.16086759081435,Elo edge for Atlanta Hawks,2,1,0,1,3,4
+401910147,Dallas Mavericks,Chicago Bulls,0.5946873105728476,0.4053126894271524,Dallas Mavericks,0.5946873105728476,0.5946873105728476,logistic_matchup_none,19.527995121493575,0.0,Absence hole larger for Dallas Mavericks,2,1,0,1,3,4
+401910148,Denver Nuggets,Los Angeles Lakers,0.6955819829756891,0.3044180170243109,Denver Nuggets,0.6955819829756891,0.6955819829756891,logistic_matchup_none,0.0,0.0,Elo edge for Denver Nuggets,2,1,0,1,3,3
