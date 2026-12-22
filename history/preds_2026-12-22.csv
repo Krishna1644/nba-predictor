@@ -1,0 +1,4 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7
+401910169,Washington Wizards,Toronto Raptors,0.17036999381792475,0.8296300061820753,Toronto Raptors,0.8296300061820753,0.8296300061820753,logistic_matchup_none,21.20771463571137,20.938127141675537,Elo edge for Toronto Raptors,2,2,0,0,3,3
+401910170,Oklahoma City Thunder,Detroit Pistons,0.567746937157043,0.43225306284295695,Oklahoma City Thunder,0.567746937157043,0.567746937157043,logistic_matchup_none,54.52426705011601,37.60411790911792,Elo edge for Oklahoma City Thunder,2,2,0,0,3,3
+401910171,Golden State Warriors,Dallas Mavericks,0.5906159137494578,0.40938408625054223,Golden State Warriors,0.5906159137494578,0.5906159137494578,logistic_matchup_none,49.708575184804,19.527995121493575,Elo edge for Golden State Warriors,2,3,0,0,3,3
