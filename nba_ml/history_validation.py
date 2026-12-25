@@ -50,6 +50,20 @@ def load_preds(date_str: str, history_dir: str = HISTORY_DIR) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def final_pred_path(date_str: str, history_dir: str = HISTORY_DIR) -> str:
+    return os.path.join(history_dir, f"preds_final_{date_str}.csv")
+
+
+def load_validation_preds(
+    date_str: str, history_dir: str = HISTORY_DIR
+) -> tuple[pd.DataFrame, str]:
+    """Prefer locked pre-tip file when it exists."""
+    final = final_pred_path(date_str, history_dir)
+    if os.path.exists(final):
+        return pd.read_csv(final), "final"
+    return load_preds(date_str, history_dir), "morning"
+
+
 def _norm_name(s: str) -> str:
     return str(s).strip().lower()
 
@@ -202,7 +216,7 @@ def summarize_season(dates: list[str] | None = None) -> tuple[pd.DataFrame, dict
     frames = []
     for d in dates:
         try:
-            preds = load_preds(d)
+            preds, _src = load_validation_preds(d)
         except Exception:
             continue
         g = grade_preds(preds, d)
@@ -222,6 +236,34 @@ def summarize_season(dates: list[str] | None = None) -> tuple[pd.DataFrame, dict
         "home_always_ll": float(_ll(y, np.full(len(y), 0.55))),
     }
     return all_g, metrics
+
+
+def compare_morning_vs_final(date_str: str, history_dir: str = HISTORY_DIR) -> dict:
+    morning_path = os.path.join(history_dir, f"preds_{date_str}.csv")
+    final_path = final_pred_path(date_str, history_dir)
+    if not os.path.exists(morning_path) or not os.path.exists(final_path):
+        return {}
+    morning = grade_preds(pd.read_csv(morning_path), date_str)
+    final = grade_preds(pd.read_csv(final_path), date_str)
+    if morning.empty or final.empty:
+        return {}
+    # Compare on games present in both graded frames
+    m = morning.set_index("Matchup")
+    f = final.set_index("Matchup")
+    common = m.index.intersection(f.index)
+    if len(common) == 0:
+        return {}
+    m = m.loc[common]
+    f = f.loc[common]
+    ym = m["home_win"].astype(int).values
+    yf = f["home_win"].astype(int).values
+    return {
+        "n": int(len(common)),
+        "morning_accuracy": float(m["Hit"].mean()),
+        "final_accuracy": float(f["Hit"].mean()),
+        "morning_log_loss": float(_ll(ym, m["Home_Win_Prob"].astype(float).values)),
+        "final_log_loss": float(_ll(yf, f["Home_Win_Prob"].astype(float).values)),
+    }
 
 
 def fetch_espn_standings() -> pd.DataFrame:

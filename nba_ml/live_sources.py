@@ -38,6 +38,7 @@ GAMES_COLS = [
     "HOME_TEAM_ID",
     "VISITOR_TEAM_ID",
     "GAME_STATUS_TEXT",
+    "TIP_TIME_ET",
 ]
 ROSTER_COLS = ["TeamID", "PLAYER_ID", "PLAYER", "POSITION"]
 INJURY_COLS = ["Player", "Injury", "Status"]
@@ -105,8 +106,13 @@ class NbaApiSource:
         games_df = board.game_header.get_data_frame()
         if games_df.empty:
             return _empty_games()
-        summary = games_df[GAMES_COLS].drop_duplicates(subset=["GAME_ID"])
-        return summary.reset_index(drop=True)
+        summary = games_df.drop_duplicates(subset=["GAME_ID"]).copy()
+        if "TIP_TIME_ET" not in summary.columns:
+            summary["TIP_TIME_ET"] = ""
+        for c in GAMES_COLS:
+            if c not in summary.columns:
+                summary[c] = ""
+        return summary[GAMES_COLS].reset_index(drop=True)
 
     def fetch_injuries(self) -> pd.DataFrame:
         """CBS HTML table (nba_api has no public injury endpoint)."""
@@ -229,6 +235,16 @@ class EspnSource:
                 or event.get("status", {}).get("type", {}).get("description")
                 or ""
             )
+            tip_et = ""
+            raw_tip = event.get("date") or comp.get("date") or comp.get("startDate")
+            if raw_tip:
+                try:
+                    tip_ts = pd.Timestamp(raw_tip)
+                    if tip_ts.tzinfo is None:
+                        tip_ts = tip_ts.tz_localize("UTC")
+                    tip_et = tip_ts.tz_convert(NBA_TZ).isoformat()
+                except Exception:
+                    tip_et = ""
             # Keep ESPN event id; dashboard normalizes GAME_ID strings.
             rows.append(
                 {
@@ -237,6 +253,7 @@ class EspnSource:
                     "HOME_TEAM_ID": int(home_id),
                     "VISITOR_TEAM_ID": int(away_id),
                     "GAME_STATUS_TEXT": status,
+                    "TIP_TIME_ET": tip_et,
                 }
             )
         if not rows:
@@ -247,6 +264,8 @@ class EspnSource:
         resp = requests.get(self.INJURIES, headers=ESPN_HEADERS, timeout=60)
         resp.raise_for_status()
         payload = resp.json()
+        if "injuries" not in payload:
+            raise RuntimeError("ESPN injuries payload missing 'injuries' key")
         rows = []
         for team_block in payload.get("injuries", []):
             espn_tid = team_block.get("id")
@@ -575,7 +594,7 @@ def write_live_bundle(
     rosters: pd.DataFrame,
     context: pd.DataFrame,
     live_dir: str = LIVE_DIR,
-    also_root: bool = True,
+    also_root: bool = False,
 ) -> None:
     os.makedirs(live_dir, exist_ok=True)
     pairs = {

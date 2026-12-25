@@ -105,7 +105,9 @@ ESPN or nba_api  →  data/live/*.csv  →  logistic predict  →  Streamlit
 - Shared providers: `nba_ml/live_sources.py` (`NbaApiSource` / `EspnSource`).
 - Slim DB for CI: `data/nba_stats_live.db.gz` (export with `scripts/export_live_db.py`).
 
-Dashboard tabs: **Tonight's picks** · **Season** (2026-27 standings + Elo) · **Model** · **Validation** (history vs final scores).
+Dashboard tabs: **Tonight's picks** · **Season** (2026-27 standings + Elo) · **Model** · **Validation** (locked pre-tip preds when present).
+
+Late injuries: Streamlit refetches ESPN injuries on load (10 min cache) and rescores **unstarted** games only. A separate lock workflow writes `history/preds_final_<date>.csv` for games tipping within 60 minutes.
 
 ---
 

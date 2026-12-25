@@ -68,20 +68,8 @@ def check_model_exists() -> bool:
 
 
 def stage_live_inputs_to_root() -> None:
-    """predict_matchup currently reads root CSVs; copy from data/live if needed."""
-    live = os.path.join("data", "live")
-    for name in (
-        "todays_games.csv",
-        "todays_rosters.csv",
-        "injuries.csv",
-        "schedule_context.csv",
-    ):
-        live_path = os.path.join(live, name)
-        if os.path.exists(live_path) and not os.path.exists(name):
-            import shutil
-
-            shutil.copy2(live_path, name)
-            log(f"Copied {live_path} → {name}")
+    """No-op: predict_matchup reads data/live/ directly."""
+    return
 
 
 def main() -> int:

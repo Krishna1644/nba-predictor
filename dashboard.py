@@ -16,11 +16,21 @@ import pandas as pd
 import streamlit as st
 
 from nba_ml.history_validation import (
+    compare_morning_vs_final,
     fetch_espn_standings,
     grade_preds,
     list_pred_dates,
     load_preds,
+    load_validation_preds,
     summarize_season,
+)
+from nba_ml.live_sources import EspnSource
+from nba_ml.serve import (
+    ensure_live_db,
+    load_base_features,
+    now_et,
+    questionable_flags_for_team,
+    refresh_unstarted_predictions,
 )
 from nba_ml.team_ids import NBA_ID_TO_ABBR
 
@@ -122,6 +132,22 @@ def load_model_meta():
         with open(coef_path, encoding="utf-8") as f:
             coefs = json.load(f)
     return meta, report, coefs
+
+
+@st.cache_data(ttl=600)
+def fetch_espn_injuries_cached():
+    """ESPN injury list; cached 10 minutes. Never raises to the page."""
+    try:
+        df = EspnSource().fetch_injuries()
+        as_of = now_et()
+        return {
+            "ok": True,
+            "error": None,
+            "as_of": as_of.strftime("%Y-%m-%d %H:%M"),
+            "rows": df.to_dict("records") if df is not None else [],
+        }
+    except Exception as exc:
+        return {"ok": False, "error": str(exc), "as_of": None, "rows": []}
 
 
 @st.cache_data(ttl=600)
@@ -241,11 +267,40 @@ rosters = bundle["rosters"]
 injuries = bundle["injuries"]
 schedule_ctx = bundle["schedule_ctx"]
 elo_dict = bundle["elo"]
+morning_preds = preds_df.copy()
 
 slate = schedule_date_str(games)
 today_et = datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 if slate and slate != today_et:
     st.warning(f"Showing slate for **{slate}**, not today ({today_et} ET).")
+
+injury_refresh = fetch_espn_injuries_cached()
+refresh_note = None
+injuries_as_of = None
+if injury_refresh["ok"]:
+    live_injuries = pd.DataFrame(injury_refresh["rows"])
+    injuries_as_of = injury_refresh["as_of"]
+    try:
+        ensure_live_db()
+        base_rows = load_base_features(slate)
+        preds_df = refresh_unstarted_predictions(
+            morning_preds, base_rows, live_injuries, rosters=rosters
+        )
+        injuries = live_injuries if not live_injuries.empty else injuries
+    except Exception as exc:
+        refresh_note = (
+            f"Injury refresh could not rescore ({exc}). Showing morning predictions."
+        )
+        preds_df = morning_preds
+else:
+    refresh_note = (
+        "ESPN injury fetch failed. Showing morning predictions. "
+        f"({injury_refresh.get('error')})"
+    )
+    preds_df = morning_preds
+
+if "Changed_Since_Morning" not in preds_df.columns:
+    preds_df["Changed_Since_Morning"] = False
 
 tab_picks, tab_season, tab_model, tab_val = st.tabs(
     ["Tonight's picks", "Season", "Model", "Validation"]
@@ -283,6 +338,10 @@ st.markdown(
 # --- Tonight's picks (Matchups + Projections) ---
 with tab_picks:
     st.subheader(f"Tonight's picks · {slate or 'unknown date'}")
+    if injuries_as_of:
+        st.caption(f"Injuries as of {injuries_as_of} ET")
+    if refresh_note:
+        st.warning(refresh_note)
 
     # Compact card grid
     for _, pred in preds_df.iterrows():
@@ -325,11 +384,37 @@ with tab_picks:
                     f'<span class="prob">· {win_p:.0%} win probability</span></div>',
                     unsafe_allow_html=True,
                 )
+                if bool(pred.get("Changed_Since_Morning")):
+                    st.caption("Updated since the morning file")
+                if bool(pred.get("Game_Started")):
+                    st.caption("Game started — morning/lock line is frozen")
                 st.progress(
                     min(max(home_p, 0.0), 1.0),
                     text=f"Home {home_p:.0%}  ·  Away {away_p:.0%}",
                 )
                 st.caption(reason)
+                try:
+                    gid = pred["GAME_ID"]
+                    gmatch = games[games["GAME_ID"] == gid]
+                    if not gmatch.empty:
+                        g = gmatch.iloc[0]
+                        flags = []
+                        for tid in (
+                            int(g["VISITOR_TEAM_ID"]),
+                            int(g["HOME_TEAM_ID"]),
+                        ):
+                            roster = (
+                                rosters[rosters["TeamID"] == tid]
+                                if not rosters.empty
+                                else pd.DataFrame()
+                            )
+                            flags.extend(
+                                questionable_flags_for_team(injuries, tid, roster)
+                            )
+                        if flags:
+                            st.caption("Watch: " + "; ".join(flags[:8]))
+                except Exception:
+                    pass
 
             # Detail metrics
             d1, d2, d3, d4 = st.columns(4)
@@ -544,7 +629,8 @@ with tab_val:
         default_idx = len(dates) - 1
         default_date = dates[default_idx]
         for d in reversed(dates):
-            g = grade_preds(load_preds(d), d)
+            day_df, _ = load_validation_preds(d)
+            g = grade_preds(day_df, d)
             if not g.empty:
                 default_date = d
                 break
@@ -553,7 +639,12 @@ with tab_val:
             options=list(reversed(dates)),
             index=list(reversed(dates)).index(default_date),
         )
-        day_preds = load_preds(selected)
+        day_preds, src = load_validation_preds(selected)
+        st.caption(
+            "Grading locked pre-tip file"
+            if src == "final"
+            else "No lock file — grading morning predictions"
+        )
         graded = grade_preds(day_preds, selected)
         if graded.empty:
             st.info("No final scores available for that date yet (or GAME_ID/name mismatch).")
@@ -566,6 +657,20 @@ with tab_val:
             from sklearn.metrics import log_loss
 
             c.metric("Log loss", f"{log_loss(y, p, labels=[0, 1]):.3f}")
+
+        cmp_ = compare_morning_vs_final(selected)
+        if cmp_:
+            st.markdown("#### Morning vs locked final")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Compared games", cmp_["n"])
+            c2.metric(
+                "Accuracy morning → final",
+                f"{cmp_['morning_accuracy']:.0%} → {cmp_['final_accuracy']:.0%}",
+            )
+            c3.metric(
+                "Log loss morning → final",
+                f"{cmp_['morning_log_loss']:.3f} → {cmp_['final_log_loss']:.3f}",
+            )
             view = graded[
                 ["Matchup", "Predicted_Winner", "Actual_Winner", "Home_Win_Prob", "Hit"]
             ].copy()

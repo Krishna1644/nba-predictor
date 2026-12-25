@@ -62,12 +62,19 @@ def main() -> int:
     day = args.date or nba_today_str()
     print(f"=== fetch_live  date={day}  source={args.source} ===")
 
-    src_name, games, injuries = fetch_with_fallback(
-        preferred=args.source, game_date=day
-    )
+    try:
+        src_name, games, injuries = fetch_with_fallback(
+            preferred=args.source, game_date=day
+        )
+    except Exception as exc:
+        print(f"[FAIL] Live extract failed (games/injuries): {exc}")
+        return 1
     if games.empty:
         print("[FAIL] No games found.")
         write_injury_snapshot(injuries, day=day)
+        return 1
+    if injuries is None:
+        print("[FAIL] Injury fetch returned no dataframe.")
         return 1
 
     team_ids = (

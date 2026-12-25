@@ -52,6 +52,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/live/*.csv data/injury_snapshots/*.csv history/preds_*.csv models/elo_ratings.json || true
+          # Do not let a morning daily commit clobber locked finals.
+          git reset HEAD -- history/preds_final_*.csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No prediction file changes."
           else
