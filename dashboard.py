@@ -657,6 +657,12 @@ with tab_val:
             from sklearn.metrics import log_loss
 
             c.metric("Log loss", f"{log_loss(y, p, labels=[0, 1]):.3f}")
+            view = graded[
+                ["Matchup", "Predicted_Winner", "Actual_Winner", "Home_Win_Prob", "Hit"]
+            ].copy()
+            view["Home_Win_Prob"] = view["Home_Win_Prob"].map(lambda x: f"{float(x):.0%}")
+            view["Hit"] = view["Hit"].map(lambda x: "yes" if int(x) else "no")
+            st.dataframe(view, hide_index=True, use_container_width=True)
 
         cmp_ = compare_morning_vs_final(selected)
         if cmp_:
@@ -671,12 +677,6 @@ with tab_val:
                 "Log loss morning → final",
                 f"{cmp_['morning_log_loss']:.3f} → {cmp_['final_log_loss']:.3f}",
             )
-            view = graded[
-                ["Matchup", "Predicted_Winner", "Actual_Winner", "Home_Win_Prob", "Hit"]
-            ].copy()
-            view["Home_Win_Prob"] = view["Home_Win_Prob"].map(lambda x: f"{float(x):.0%}")
-            view["Hit"] = view["Hit"].map(lambda x: "yes" if int(x) else "no")
-            st.dataframe(view, hide_index=True, use_container_width=True)
 
         st.markdown("#### Rolling 2026-27 (history with results)")
         # Prefer dates in the live season window
