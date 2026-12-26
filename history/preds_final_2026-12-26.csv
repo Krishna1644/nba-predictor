@@ -1,0 +1,2 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7,TIP_TIME_ET,HOME_TEAM_ID,VISITOR_TEAM_ID,Locked_At_ET
+401910188,Atlanta Hawks,Charlotte Hornets,0.5648465353029162,0.4351534646970838,Atlanta Hawks,0.5648465353029162,0.5648465353029162,logistic_matchup_none,41.74152517162155,35.92989787060661,Absence hole larger for Atlanta Hawks,3,3,0,0,3,3,2026-12-26T15:30:00-05:00,1610612737,1610612766,2026-12-26T14:59:35.476757-05:00
