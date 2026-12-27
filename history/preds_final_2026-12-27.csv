@@ -1,0 +1,2 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7,TIP_TIME_ET,HOME_TEAM_ID,VISITOR_TEAM_ID,Locked_At_ET
+401910195,Houston Rockets,Oklahoma City Thunder,0.74043995076826,0.25956004923174003,Houston Rockets,0.74043995076826,0.74043995076826,logistic_matchup_none,0.0,99.51125619294177,Elo edge for Oklahoma City Thunder,4,2,0,0,2,4,2026-12-27T15:30:00-05:00,1610612745,1610612760,2026-12-27T15:29:02.420228-05:00
