@@ -1,0 +1,2 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7,TIP_TIME_ET,HOME_TEAM_ID,VISITOR_TEAM_ID,Locked_At_ET
+401910208,Boston Celtics,Cleveland Cavaliers,0.7433539831523502,0.25664601684764976,Boston Celtics,0.7433539831523502,0.7433539831523502,logistic_matchup_none,0.0,14.363275173269574,Elo edge for Boston Celtics,3,1,0,1,2,3,2026-12-28T20:00:00-05:00,1610612738,1610612739,2026-12-28T19:34:16.306005-05:00
