@@ -1,0 +1,2 @@
+GAME_ID,Home_Team,Away_Team,Home_Win_Prob,Away_Win_Prob,Predicted_Winner,Win_Probability,Confidence,Model,Home_Player_Deficit,Away_Player_Deficit,Reason,Home_Rest,Away_Rest,Home_B2B,Away_B2B,Home_G7,Away_G7,TIP_TIME_ET,HOME_TEAM_ID,VISITOR_TEAM_ID,Locked_At_ET
+401910225,Golden State Warriors,Houston Rockets,0.2925147105590437,0.7074852894409562,Houston Rockets,0.7074852894409562,0.7074852894409562,logistic_matchup_none,53.515524785101,28.379099342932108,Elo edge for Houston Rockets,2,1,0,1,4,3,2026-12-30T22:00:00-05:00,1610612744,1610612745,2026-12-30T21:20:09.255052-05:00
